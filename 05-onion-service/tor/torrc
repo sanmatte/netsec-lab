@@ -1,0 +1,16 @@
+# Tor configuration for the netsec v3 onion service.
+# Start Tor from the exercise directory:  tor -f tor/torrc
+# The .onion address appears in tor/hidden_service/hostname once the service
+# has published its descriptor (1-2 minutes after startup).
+
+SocksPort 127.0.0.1:9050
+DataDirectory tor/state
+Log notice stdout
+
+# v3 onion service (v3 is Tor's default). The web app listens on
+# 127.0.0.1:8080; Tor forwards the service's port 80 to it.
+# Client authorization is enabled by the files in
+# <HiddenServiceDir>/authorized_clients/*.auth: only clients holding the
+# matching private key can connect, everyone else is rejected by Tor.
+HiddenServiceDir tor/hidden_service
+HiddenServicePort 80 127.0.0.1:8080

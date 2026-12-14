@@ -1,0 +1,23 @@
+[req]
+prompt = no
+distinguished_name = dn
+
+[dn]
+CN = server.netsec.lab
+
+# self-signed server certificate extensions
+[server_v3]
+subjectAltName = DNS:server.netsec.lab
+keyUsage = digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+
+# test CA for local end-to-end tests (not used against the course CA)
+[ca_v3]
+basicConstraints = critical, CA:TRUE
+keyUsage = critical, keyCertSign, cRLSign
+
+# client certificate signed by the test CA
+[client_v3]
+basicConstraints = CA:FALSE
+keyUsage = digitalSignature
+extendedKeyUsage = clientAuth
